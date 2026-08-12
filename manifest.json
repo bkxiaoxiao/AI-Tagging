@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AI Tagging - AI模特图合规打标工具",
+  "version": "1.0.0",
+  "description": "本地AI模特图合规打标Chrome扩展。可在右键菜单中直接对网页图片打标并保存，或通过Popup面板拖拽本地图片进行批量打标。",
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Tagging - 配置选项</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏷️ AI Tagging 配置中心</h1>
+      <p class="subtitle">自定义您的 AI 模特图合规打标扩展参数</p>
+    </header>
+
+    <main class="panel">
+      <div class="form-group">
+        <label for="suffix">输出文件名后缀</label>
+        <div class="input-wrapper">
+          <span class="prefix">_</span>
+          <input type="text" id="suffix" placeholder="AI" />
+        </div>
+        <p class="desc">打标成功后下载的副本文件名后缀（例如：<code>example_AI.jpg</code>）。默认为 <code>AI</code>。</p>
+      </div>
+
+      <div class="form-group">
+        <label for="keyword">XMP 合规打标关键词 (Keyword)</label>
+        <input type="text" id="keyword" placeholder="contains-synthetic-performer" />
+        <p class="desc">注入到图像 XMP <code>dc:subject</code> 元数据中的法规标志。默认值为 <code>contains-synthetic-performer</code> （符合行业AIGC人物规范）。</p>
+      </div>
+
+      <div class="actions">
+        <button id="save" class="btn primary">保存配置</button>
+        <button id="reset" class="btn secondary">恢复默认</button>
+      </div>
+      
+      <div id="status" class="status-msg"></div>
+    </main>
+
+    <section class="help-section panel">
+      <h3>ℹ️ 打标规范说明</h3>
+      <p><strong>contains-synthetic-performer</strong> 是生成式人工智能模特图在元数据中声明合规性的通用标志。本扩展直接在浏览器本地对 JPG/PNG 图片的数据流进行解析和改写：</p>
+      <ul>
+        <li><strong>JPEG：</strong>在图像的 APP1 (Application Marker 1) 标记段中插入或更新标准 XMP (Extensible Metadata Platform) 标签。</li>
+        <li><strong>PNG：</strong>在图像的 iTXt (International Text) 块中插入或更新 XMP 描述信息。</li>
+        <li><strong>隐私保障：</strong>所有计算均在浏览器沙盒中本地完成，没有任何图片或数据会上传到远程服务器。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>AI Tagging V1.0.0 · 纯前端安全零上传打标</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

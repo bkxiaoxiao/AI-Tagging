@@ -1,0 +1,16 @@
+{
+  "aionui-permission-bridge": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Applications/AionUi.app/Contents/Resources/bundled-aioncore/darwin-x64/aioncore\" antigravity-hook"
+          }
+        ]
+      }
+    ]
+  }
+}

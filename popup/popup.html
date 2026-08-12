@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Tagging - 模特图合规打标工作台</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🏷️ AI Tagging 工作台</h1>
+      <p class="sub">本地安全打标 · 零上传 · 极速处理</p>
+      <div class="header-actions">
+        <a href="#" id="openOptions" class="settings-link">⚙️ 配置选项</a>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="drop" id="drop">
+        <div class="big">📂 拖入模特图到此区域</div>
+        <div class="hint">支持多选 · 支持 JPG / PNG</div>
+      </div>
+      <div class="row">
+        <button id="btnPick" class="secondary">选择图片</button>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden />
+        <div class="suffix-box" style="margin-left:auto;">
+          <span>输出后缀</span><span>_</span><input type="text" id="suffix" value="AI" />
+        </div>
+      </div>
+      <div class="stat" id="stat">共 <b>0</b> 张 · 待处理 <b>0</b></div>
+    </div>
+
+    <div class="panel list-panel">
+      <div class="list-header">
+        <strong>图片列表</strong>
+        <div style="display:flex;gap:6px;">
+          <button id="btnClear" class="btn-xs">清空</button>
+          <button class="primary btn-xs" id="btnRun" disabled>▶ 执行打标</button>
+        </div>
+      </div>
+      <div id="list" class="list-container">
+        <div class="empty">还没有图片，先拖入或选择图片。</div>
+      </div>
+      <div class="row" style="margin-top:12px;justify-content:flex-end;">
+        <button id="btnDownloadAll" disabled>⬇ 打包下载已打标图 (ZIP)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <strong>运行日志</strong>
+      <div class="log" id="log">就绪。</div>
+    </div>
+
+    <div class="footer">
+      纯前端 XMP 注入引擎 · 支持 JPG / PNG
+    </div>
+  </div>
+
+  <script src="../tagger.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
